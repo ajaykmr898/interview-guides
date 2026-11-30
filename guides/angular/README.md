@@ -19,6 +19,7 @@ Percorso Angular per il ripasso pre-colloquio Senior Frontend. I concetti genera
 - [Angular quick reference](13-quick-reference.md)
 - [Esempio TodoList end-to-end Angular](14-todolist-end-to-end.md)
 - [Ecosistema librerie e convenzioni Angular](15-ecosystem-libraries.md)
+- [Bootstrap progetto ed esempi GET lista](16-bootstrap-get-list.md)
 
 ## Programma di ripasso
 

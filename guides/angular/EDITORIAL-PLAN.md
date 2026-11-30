@@ -235,3 +235,13 @@ Il programma di ripasso è definito esclusivamente nel [README](README.md).
 - **P1 — Form e validazione; Testing:** coprire scelte diffuse e pertinenti, con limiti e rinvii ai capitoli concettuali esistenti.
 - **P1 — Performance e sicurezza; Tooling e convenzioni:** includere strumenti e pratiche di adozione comuni, distinguendo funzioni del framework da integrazioni opzionali.
 - **P2 — Criteri di scelta e stato:** segnalare sinteticamente alternative specialistiche, vincoli di versione e segnali di manutenzione; escludere un catalogo esaustivo.
+
+## `16-bootstrap-get-list.md` — Bootstrap progetto ed esempi GET lista
+
+**Da coprire:**
+- **P0 — Bootstrap e baseline:** decisioni iniziali del team, `ng new`, verifica delle opzioni della CLI, avvio, README, lockfile e prima build/test con i comandi effettivi del progetto.
+- **P1 — Directory e workflow:** struttura feature-based adattabile, responsabilità di `docs/`, `core/`, `shared/`, `features/` e file Copilot solo quando servono; sequenza da requisiti e baseline a prima feature verificata.
+- **P0 — Cinque varianti GET lista:** stesso endpoint e modello DummyJSON con template condiviso; `HttpClient.subscribe`, `HttpClient` con `map`/`take(1)`, `fetch` con `async`/`await`, `fetch` con Promise chain e Axios. Ogni variante deve gestire successo, errore e cleanup/cancellazione pertinente.
+- **P1 — Confini:** distinguere il contratto DummyJSON dal TodoList condiviso, la soluzione Angular `HttpClient` dalle alternative browser/community e l'eventuale dipendenza Axios; rinviare ai capitoli HTTP, testing e TodoList senza ripeterli.
+
+**Snippet:** bootstrap CLI, directory minima, modello/template comuni e cinque implementazioni alternative di `getList()`.

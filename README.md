@@ -49,6 +49,12 @@ Raccolta modulare di guide tecniche per il ripasso pre-colloquio Mid/Senior/Expe
 - [MySQL](topics/databases/17-mysql.md)
 - [MongoDB](topics/databases/18-mongodb.md)
 
+### PHP
+
+- [PHP Core](topics/php/19-php-core.md)
+- [PHP Advanced](topics/php/20-php-advanced.md)
+- [PHP Runtime ed ecosistema](topics/php/21-php-runtime-ecosystem.md)
+
 ### Angular
 
 - [Guida Angular e programma di ripasso](guides/angular/README.md)
@@ -60,3 +66,11 @@ Raccolta modulare di guide tecniche per il ripasso pre-colloquio Mid/Senior/Expe
 ### Express.js
 
 - [Guida Express.js](guides/express/README.md)
+
+### Laravel
+
+- [Guida Laravel](guides/laravel/README.md)
+
+### Symfony
+
+- [Guida Symfony](guides/symfony/README.md)
