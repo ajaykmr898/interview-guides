@@ -8,6 +8,9 @@ Raccolta modulare di guide tecniche per il ripasso pre-colloquio Mid/Senior/Expe
 
 - [HTML e Web](topics/web/01-html-web.md)
 - [CSS e SCSS](topics/web/02-css-scss.md)
+- [Progressive Web App (PWA)](topics/web/22-pwa.md)
+- [Bootstrap](topics/web/23-bootstrap.md)
+- [Tailwind CSS](topics/web/24-tailwind-css.md)
 
 ### JavaScript
 
