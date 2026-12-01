@@ -51,6 +51,21 @@ Raccolta modulare di guide tecniche per il ripasso pre-colloquio Mid/Senior/Expe
 
 - [MySQL](topics/databases/17-mysql.md)
 - [MongoDB](topics/databases/18-mongodb.md)
+- [Redis](topics/databases/25-redis.md)
+
+### Ricerca
+
+- [Apache Solr e Solarium](topics/search/26-solr-solarium.md)
+- [Elasticsearch](topics/search/27-elasticsearch.md)
+
+### Observability
+
+- [Elastic Stack (ELK) e observability](topics/observability/28-elastic-stack-observability.md)
+
+### Linux e Bash
+
+- [Fondamenti di Linux](topics/linux/29-linux-fundamentals.md)
+- [Comandi Bash e scripting](topics/linux/30-bash-commands-scripting.md)
 
 ### PHP
 
