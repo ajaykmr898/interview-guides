@@ -12,6 +12,10 @@ Raccolta modulare di guide tecniche per il ripasso pre-colloquio Mid/Senior/Expe
 - [Bootstrap](topics/web/23-bootstrap.md)
 - [Tailwind CSS](topics/web/24-tailwind-css.md)
 
+### Web server
+
+- [Apache HTTP Server e Nginx](topics/web-servers/31-apache-http-server-nginx.md)
+
 ### JavaScript
 
 - [JavaScript basics](topics/javascript/03-javascript-basics.md)
@@ -42,6 +46,10 @@ Raccolta modulare di guide tecniche per il ripasso pre-colloquio Mid/Senior/Expe
 ### Engineering
 
 - [Architettura e DevOps](topics/engineering/15-architecture-devops.md)
+
+### DevOps
+
+- [Docker](topics/devops/32-docker.md)
 
 ### API
 
@@ -92,3 +100,7 @@ Raccolta modulare di guide tecniche per il ripasso pre-colloquio Mid/Senior/Expe
 ### Symfony
 
 - [Guida Symfony](guides/symfony/README.md)
+
+### Kubernetes
+
+- [Guida Kubernetes](guides/kubernetes/README.md)
