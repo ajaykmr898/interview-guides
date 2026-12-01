@@ -46,10 +46,30 @@ Raccolta modulare di guide tecniche per il ripasso pre-colloquio Mid/Senior/Expe
 ### Engineering
 
 - [Architettura e DevOps](topics/engineering/15-architecture-devops.md)
+- [Architettura a microservizi](topics/engineering/42-microservices-architecture.md)
+- [Domain-Driven Design (DDD)](topics/engineering/43-domain-driven-design.md)
+- [TDD, BDD e strategie di testing](topics/engineering/44-tdd-bdd-testing-strategies.md)
+- [Metodologie di sviluppo: Waterfall, Agile e Scrum](topics/engineering/45-waterfall-agile-scrum.md)
+- [Software Development Life Cycle (SDLC)](topics/engineering/46-software-development-lifecycle.md)
 
 ### DevOps
 
 - [Docker](topics/devops/32-docker.md)
+- [Jenkins e CircleCI](topics/devops/33-jenkins-circleci.md)
+- [Terraform](topics/devops/34-terraform.md)
+- [Ansible](topics/devops/35-ansible.md)
+- [Vagrant](topics/devops/36-vagrant.md)
+
+### Networking
+
+- [Indirizzamento IP e subnetting](topics/networking/37-ip-addressing-subnetting.md)
+- [Fondamenti, protocolli e troubleshooting di rete](topics/networking/38-networking-fundamentals-protocols-troubleshooting.md)
+
+### Sicurezza
+
+- [Fondamenti di cybersecurity](topics/security/39-cybersecurity-fundamentals.md)
+- [Sicurezza applicativa e delle API](topics/security/40-application-api-security.md)
+- [Sicurezza di infrastruttura e cloud](topics/security/41-infrastructure-cloud-security.md)
 
 ### API
 
