@@ -93,6 +93,8 @@ La **Continuous Integration (CI)** integra e verifica spesso le modifiche; la **
 
 I titoli professionali non corrispondono rigidamente alle fasi: persone e competenze possono sovrapporsi. **Business Analyst** chiarisce bisogno e requisiti; **Architect** valuta design e vincoli; **Developer** realizza e integra; **QA (Quality Assurance)** sostiene criteri e prove di qualità; **DevOps Engineer** automatizza delivery e operazioni. In Scrum **Product Owner** risponde del valore e dell'ordinamento del backlog, **Scrum Master** dell'efficacia di Scrum: nessuno dei due sostituisce le responsabilità tecniche del team. La mappa applicata alla TodoList è sotto.
 
+Per confini e attività dei ruoli vedi [Business Analyst e Systems Analyst](../roles/47-business-systems-analyst.md), [Software Architect e Solution Architect](../roles/48-software-solution-architect.md), [DevOps Engineer](../roles/49-devops-engineer.md), [Scrum Master](../roles/50-scrum-master.md) e [Developers nello Scrum Team](../roles/51-scrum-developers.md).
+
 ### Quality assurance vs quality control; CI/CD, DevOps e DevSecOps
 
 **Quality assurance (QA)** riguarda processi che prevengono difetti, per esempio criteri di accettazione, review e pratiche di test; **quality control (QC)** valuta il prodotto tramite test, ispezioni e misure. Servono entrambi: un processo curato non prova da solo che una release sia corretta.

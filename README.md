@@ -52,6 +52,14 @@ Raccolta modulare di guide tecniche per il ripasso pre-colloquio Mid/Senior/Expe
 - [Metodologie di sviluppo: Waterfall, Agile e Scrum](topics/engineering/45-waterfall-agile-scrum.md)
 - [Software Development Life Cycle (SDLC)](topics/engineering/46-software-development-lifecycle.md)
 
+### Ruoli software
+
+- [Business Analyst e Systems Analyst](topics/roles/47-business-systems-analyst.md)
+- [Software Architect e Solution Architect](topics/roles/48-software-solution-architect.md)
+- [DevOps Engineer](topics/roles/49-devops-engineer.md)
+- [Scrum Master](topics/roles/50-scrum-master.md)
+- [Developers nello Scrum Team](topics/roles/51-scrum-developers.md)
+
 ### DevOps
 
 - [Docker](topics/devops/32-docker.md)
