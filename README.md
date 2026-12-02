@@ -132,3 +132,7 @@ Raccolta modulare di guide tecniche per il ripasso pre-colloquio Mid/Senior/Expe
 ### Kubernetes
 
 - [Guida Kubernetes](guides/kubernetes/README.md)
+
+### AWS
+
+- [Guida AWS](guides/aws/README.md)
