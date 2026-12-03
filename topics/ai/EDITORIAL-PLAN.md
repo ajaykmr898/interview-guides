@@ -23,6 +23,13 @@ Per i formati di configurazione di agenti, skill, plugin e MCP, specificare clie
 
 **Confronti/snippet:** prompt vs context, RAG vs fine-tuning (overview), agent vs workflow, tool calling vs MCP.
 
+## `11a-aI-native-engineering-glossario.md` — AI-Native Software Engineering: glossario operativo
+
+**Da coprire:**
+- **P0 — Lessico operativo:** AI-native engineering, agent harness, context engineering, agenti, skill, tool e MCP; distinguere capacità, ruoli e confini di fiducia.
+- **P1 — Applicazione e verifica:** file e convenzioni del repository, Figma/design-to-code, engineering loop, guardrail, permessi, criteri di completamento ed esempi contestuali Angular + Java.
+- **P2 — Valutazione e approfondimento:** metriche, evals e principi operativi; distinguere convenzioni progettuali da formati caricati automaticamente e mantenere i riferimenti aggiornati.
+
 ## `12-copilot-vscode.md` — VS Code e GitHub Copilot
 
 **Da coprire:**

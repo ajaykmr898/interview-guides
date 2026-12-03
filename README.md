@@ -39,6 +39,7 @@ Raccolta modulare di guide tecniche per il ripasso pre-colloquio Mid/Senior/Expe
 ### AI Development
 
 - [Fondamenti di AI Development](topics/ai/11-ai-fundamentals.md)
+- [AI-Native Software Engineering — glossario operativo](topics/ai/11a-aI-native-engineering-glossario.md)
 - [Copilot e VS Code](topics/ai/12-copilot-vscode.md)
 - [Agenti istruzioni e skill](topics/ai/13-agents-instructions-skills.md)
 - [MCP e agenti esterni](topics/ai/14-mcp-external-agents.md)
@@ -136,3 +137,7 @@ Raccolta modulare di guide tecniche per il ripasso pre-colloquio Mid/Senior/Expe
 ### AWS
 
 - [Guida AWS](guides/aws/README.md)
+
+### Azure
+
+- [Guida Microsoft Azure](guides/azure/README.md)
