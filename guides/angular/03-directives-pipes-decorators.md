@@ -42,6 +42,8 @@ In un componente standalone, importare `Highlight` in `@Component.imports` e usa
 
 Una **pipe** riceve il valore a sinistra di `|`, eventuali parametri separati da `:`, e restituisce il risultato di `transform()`. In un componente standalone va importata in `@Component.imports`. Pipe built-in di `@angular/common` includono `DatePipe`, `CurrencyPipe`, `DecimalPipe` per formattazione locale, `UpperCasePipe`/`TitleCasePipe` per testo e `JsonPipe` per debug; non sostituiscono la trasformazione dei dati di dominio.
 
+Le pipe si possono **concatenare**: `{{ scheduledOn | date | uppercase }}` applica prima `date` e poi `uppercase` al risultato. L'ordine è da sinistra a destra; nel componente standalone renderle disponibili con `imports` diretti o tramite `CommonModule`.
+
 Una pipe custom ha `@Pipe({ name: ... })` e implementa `PipeTransform`. Questo esempio concatena un suffisso: `{{ label | suffix:'!' }}` passa `label` e `!` a `transform`, che restituisce una stringa.
 
 ```ts

@@ -25,21 +25,27 @@
 | **LLM (Large Language Model)** | Modello linguistico che interpreta istruzioni, elabora informazioni e genera output. |
 | **AI Agent** | Sistema che utilizza un modello, strumenti e un ciclo operativo per perseguire un obiettivo. |
 | **Agentic Coding** | Sviluppo software tramite agenti capaci di analizzare, pianificare, modificare codice e verificarne i risultati. |
+| **Harness** | Indica l'insieme di componenti software che circondano un modello o un agente AI e ne gestiscono il funzionamento operativo |
 | **Agent Harness** | Ambiente operativo che integra modello, strumenti, gestione del contesto, permessi e ciclo di esecuzione. |
 | **Harness Engineering** | Progettazione e miglioramento dell'ambiente che rende gli agenti affidabili, controllabili e verificabili. |
+| **Inference** | È il processo attraverso cui un modello di intelligenza artificiale utilizza ciò che ha imparato durante l'addestramento (training) per generare una risposta, fare una previsione o prendere una decisione a partire da nuovi dati. |
+| **Agent Inference** | È il processo attraverso cui un agente AI utilizza un modello per ragionare, decidere cosa fare, utilizzare strumenti esterni, eseguire azioni e raggiungere un obiettivo, eventualmente attraverso più passaggi. |
+| **Inference Engineering** | È la disciplina che si occupa di ottimizzare l'esecuzione dei modelli AI in produzione, migliorando velocità, costi, utilizzo della memoria, scalabilità e qualità delle risposte. |
 | **Prompt Engineering** | Progettazione delle istruzioni e degli esempi forniti al modello. |
 | **Context Engineering** | Selezione, organizzazione, recupero e aggiornamento delle informazioni disponibili al modello durante il lavoro. |
 | **Skill Engineering** | Progettazione, manutenzione e valutazione delle procedure riutilizzabili degli agenti. |
 | **Agent Engineering** | Progettazione delle responsabilità, capacità, strumenti e limiti degli agenti. |
 | **Agent Orchestration** | Coordinamento di agenti, skill, strumenti, dipendenze e passaggi operativi. |
 | **Agentic Workflow** | Processo composto da più passaggi eseguiti o coordinati da agenti. |
+| **Intent-Driven Development** | Parte dal problema, dal risultato desiderato e dai vincoli: l'agente aiuta a chiarirli e tradurli in lavoro verificabile, senza decidere regole di prodotto mancanti. |
 | **Spec-Driven Development** | Sviluppo guidato da specifiche esplicite e criteri di accettazione verificabili. |
+| **Intent vs spec** | L'intento chiarisce perché e quale risultato serve; la specifica definisce comportamenti, limiti e prove di completamento. La seconda si aggiorna se cambia il primo. |
 | **Model Routing** | Selezione del modello in funzione di complessità, rischio, costo, latenza e capacità necessarie. |
 | **AI Slop** | Contenuto generato dall'intelligenza artificiale di bassa qualità, superficiale, ridondante o privo di reale valore. |
 | **AI Code Slop** | Manifestazione specifica dell'AI Slop nel codice sorgente. Codice generato rapidamente senza sufficiente attenzione all'architettura, alla manutenibilità, alla qualità e alle convenzioni progettuali. |
 | **Hallucination (Allucinazione)** | Fenomeno per cui un modello AI produce informazioni false, inventate o non supportate dalle fonti disponibili, presentandole come attendibili. |
 | **AI Governance** | Insieme di policy, responsabilità e controlli che disciplinano l'utilizzo dell'AI. |
-| **AI Governance** | Insieme di policy, responsabilità e controlli che disciplinano l'utilizzo dell'AI. |
+
 ## 2. Context Engineering
 
 | Termine | Definizione |
@@ -140,6 +146,8 @@ Degradazione della capacità del modello di utilizzare efficacemente il contesto
 
 **Nota:** i nomi `context-router.md`, `inventory.md`, `.ai/` e simili sono convenzioni progettuali, non standard caricati automaticamente da ogni agente. La struttura reale va verificata nel repository e nella configurazione del client.
 
+La **documentazione leggibile dagli agenti** usa titoli e nomi coerenti, percorsi reali, esempi brevi e una fonte canonica per ogni regola. Questo facilita la ricerca di contesto pertinente e riduce istruzioni contraddittorie; `llms.txt` può aiutare a indicizzare le fonti, ma il suo caricamento dipende dal client e non corregge documenti obsoleti.
+
 ## 5. MCP — Model Context Protocol
 
 MCP è un protocollo di integrazione tra applicazioni AI e sistemi esterni. Non è un modello, una skill o un agente.
@@ -208,16 +216,20 @@ La disponibilità e le firme dei tool dipendono da server, versione e autorizzaz
 | **Self-correction** | Tentativo dell'agente di correggere errori individuati attraverso feedback e strumenti. |
 | **Stop Condition** | Condizione che termina il ciclo: criteri soddisfatti, blocco umano o limite di iterazioni/costo. |
 | **Acceptance Criteria** | Condizioni verificabili che una funzionalità deve soddisfare. |
+| **BDD (Behavior-Driven Development)** | Collaborazione su esempi di comportamento osservabile prima del codice; aiuta a chiarire regole e casi limite, ma gli scenari non sostituiscono la verifica tecnica. |
+| **Gherkin** | Sintassi per scenari BDD: `Given` descrive il contesto, `When` l'azione, `Then` il risultato atteso. Gli scenari diventano test eseguibili solo se collegati a step definition e runner. |
 | **Definition of Done (DoD)** | Condizioni condivise per considerare un task completato. |
 | **Evidence-based Completion** | Dichiarazione di completamento supportata da evidenze effettive. |
 | **Regression Testing** | Verifica che le modifiche non rompano funzionalità preesistenti. |
 | **Unit Test** | Test di una singola unità di comportamento. |
 | **Integration Test** | Test dell'interazione tra componenti o sistemi. |
 | **End-to-End Test (E2E)** | Test di un flusso applicativo completo. |
+| **Test Pyramid** | Modello per bilanciare molti test mirati e veloci, test d'integrazione e pochi test end-to-end sui flussi critici; la proporzione dipende dal costo e dall'affidabilità dei test del progetto. |
 | **Static Analysis** | Analisi del codice senza eseguirlo. |
 | **Idempotency** | Proprietà per cui ripetere una stessa operazione non produce effetti aggiuntivi indesiderati. |
 | **Observability** | Capacità di comprendere il comportamento del sistema tramite log, metriche, tracce e risultati. |
 | **Evals** | Valutazioni ripetibili delle prestazioni di modelli, agenti, skill o workflow. |
+| **BMAD Method** (Breakthrough Method for Agile AI Driven Development) | Framework opzionale di agenti, skill e workflow per ideazione, pianificazione e sviluppo assistiti da AI; moduli e passi dipendono dalla versione installata. Usarlo quando semplifica un processo reale, non come prerequisito generale. |
 
 ```mermaid
 flowchart TD
@@ -239,6 +251,18 @@ flowchart TD
 ```
 
 Non disabilitare test per ottenere un esito positivo, non ignorare errori e non dichiarare superati controlli mai eseguiti.
+
+**Dall'intento alla verifica:** chiarire obiettivo e vincoli con il responsabile di prodotto, scrivere pochi criteri osservabili (eventualmente in Gherkin), scegliere i livelli di test utili, implementare una modifica piccola e confrontare esiti e diff con la specifica. [Cucumber](https://cucumber.io/docs/gherkin/reference/) documenta Gherkin; la [Test Pyramid](https://martinfowler.com/bliki/TestPyramid.html) è una guida alla scelta dei test, non una quota obbligatoria. Per BMAD consultare il [progetto ufficiale](https://github.com/bmad-code-org/BMAD-METHOD) prima di adottarne i workflow.
+
+Nel BMAD corrente, una modifica piccola può passare direttamente al build; iniziative più ampie aggiungono brief, specifiche e decisioni di design o architettura quando servono. La scelta dei moduli resta legata al progetto e alla versione installata.
+
+```gherkin
+Feature: Lista delle attività
+  Scenario: Visibilità dei dati
+    Given l'utente è autenticato
+    When apre la lista delle attività
+    Then vede solo le attività autorizzate
+```
 
 ## 8. Governance, sicurezza e permessi
 
@@ -297,6 +321,9 @@ Per Java, le indicazioni su controller, service e repository si applicano se coe
 | **Rework Rate** | Frequenza o quantità di lavoro che deve essere rifatto. |
 | **Policy Violation Rate** | Frequenza delle violazioni delle policy definite. |
 | **Component Reuse Rate** | Misura del riutilizzo di componenti esistenti rispetto alle opportunità individuate. |
+| **Velocity del team** | Quantità di lavoro completato in un periodo secondo la metrica scelta dal team; è un dato storico utile alla pianificazione, non una promessa sul singolo task né una misura della qualità dell'agente. |
+
+**Stima del lavoro dell'agente:** prevedere un intervallo con assunzioni e rischi, includendo esplorazione, implementazione, review, test e possibili correzioni. Confrontare stima ed esito per task simili, registrando anche rework e interventi umani; usare questi dati per migliorare previsioni e workflow, senza confrontare team con scale diverse o premiare output non verificati.
 
 ## 11. Dieci principi operativi
 

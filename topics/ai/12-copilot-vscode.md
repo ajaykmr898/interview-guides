@@ -7,6 +7,7 @@ VS Code (Visual Studio Code) è un editor con workspace, terminale e strumenti d
 - [Completamento inline](#completamento-inline)
 - [Chat e contesto del workspace](#chat-e-contesto-del-workspace)
 - [Prompt operativi](#prompt-operativi)
+- [Avvio di un progetto con Copilot](#avvio-di-un-progetto-con-copilot)
 - [Review e verifica degli output](#review-e-verifica-degli-output)
 - [Privacy e configurazione](#privacy-e-configurazione)
 - [Limiti e fallimenti](#limiti-e-fallimenti)
@@ -46,6 +47,30 @@ Verifica: esegui i test pertinenti e mostra il diff con eventuali limiti.
 Copilot può aiutare a generare codice e test, proporre un refactoring, interpretare un errore di debug e rivedere un diff. Fornire l'errore reale e un caso riproducibile è più utile di «non funziona»; per i test chiedere casi di successo, errore e regressione, poi controllare che le asserzioni esercitino davvero il comportamento. Nel **terminale integrato** l'agente può eseguire comandi tramite tool se abilitati; **Copilot CLI** (Command-Line Interface) è invece un'interfaccia da terminale distinta, con proprie sessioni e capacità. Non assumere che i due ambienti condividano automaticamente contesto o autorizzazioni.
 
 Usare **Plan** quando occorre valutare approccio, file coinvolti e criteri di verifica; passare a **Agent** per l'editing dopo aver rivisto il piano. Un piano può contenere supposizioni errate: verificare i riferimenti al codice prima di implementarlo.
+
+## Avvio di un progetto con Copilot
+
+Per un nuovo progetto o una nuova feature, usare Copilot per esplorare, proporre e verificare; obiettivo, utenti, regole di dominio, permessi, dati, contratti, design e scelte architetturali richiedono una decisione del team. Il workflow parte dall'[intento e dalla specifica](11a-ai-native-engineering-glossario.md#1-concetti-fondamentali), non da una struttura di cartelle generata dall'agente.
+
+1. **Orientare:** raccogliere brief, vincoli e fonti approvate; inventariare stack, versioni, `README`, configurazione, lockfile, script, test e pattern se il repository esiste. Per un progetto nuovo, concordare prima generatore, versioni e opzioni che cambiano comportamento o infrastruttura.
+2. **Specificare:** registrare solo documenti necessari: risultato atteso, criteri di accettazione, stati ed errori, contratto dati/API e decisioni architetturali durature. Separare ipotesi e scelte approvate; chiedere al team quando una lacuna cambia il prodotto.
+3. **Pianificare:** far proporre a Copilot file da creare o modificare, dipendenze, rischi e test; riusare componenti e [istruzioni o skill](13-agents-instructions-skills.md#agenti-e-ciclo-di-lavoro) già sufficienti. Aggiungere configurazione persistente solo per regole o workflow ricorrenti.
+4. **Implementare:** realizzare una prima *vertical slice* che attraversi interfaccia, logica, dati e verifica per un criterio approvato. Rivedere ogni diff prima di estendere il lavoro; non introdurre dipendenze o convenzioni per completare uno schema astratto.
+5. **Verificare:** eseguire build, lint e test configurati, provare il flusso utente e controllare errori, accessibilità e permessi. Registrare comandi ed esiti reali; inserire i controlli concordati nella continuous integration (CI) prima del merge.
+
+Per un repository nuovo, il primo output verificabile è piccolo: `README.md` con prerequisiti e comandi reali, specifica della prima feature con criteri di accettazione, lockfile e baseline di build/test. Registrare un'ADR (Architecture Decision Record) solo per una scelta durevole; aggiungere istruzioni Copilot solo se una convenzione deve valere nei task successivi. La struttura applicativa segue il generatore e le decisioni approvate.
+
+Prompt iniziale utile in modalità Plan:
+
+```text
+Leggi brief, README e configurazione del progetto; non modificare file.
+Elenca stack, comandi effettivi, convenzioni e parti riusabili.
+Separa requisiti approvati, ipotesi e decisioni da chiedere al team.
+Proponi la prima vertical slice con file coinvolti, rischi e verifiche.
+Non scegliere regole business, API, permessi o dipendenze mancanti.
+```
+
+Il riepilogo finale deve collegare ogni criterio di accettazione a codice e prova, segnalando ciò che resta aperto. Per API, test e migrazioni specifiche vedi [AI e Copilot per Angular](../../guides/angular/12-ai-copilot-angular.md#contesto-e-istruzioni-del-progetto).
 
 ## Review e verifica degli output
 

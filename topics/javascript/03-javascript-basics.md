@@ -221,6 +221,8 @@ Un array è un oggetto indicizzato e ordinato, adatto a sequenze di valori. I me
 | `filter` | Nuovo array con gli elementi che soddisfano un predicato. | No. |
 | `reduce` | Un accumulatore; con array vuoto senza valore iniziale lancia `TypeError`. | No, salvo mutazioni nel callback. |
 | `find` | Primo elemento che soddisfa un predicato, oppure `undefined`. | No. |
+| `findIndex` | Indice del primo elemento che soddisfa un predicato, oppure `-1`; utile quando serve la posizione invece del valore. | No. |
+| `includes` | Booleano: verifica se è presente un valore; confronta anche `NaN` con `NaN`. | No. |
 | `some` / `every` | Booleano: almeno uno / tutti soddisfano il predicato; si fermano appena il risultato è noto. | No. |
 | `forEach` | `undefined`; usa il callback per effetti, non per costruire un array. | No, salvo mutazioni nel callback. |
 | `sort` | Ordina e restituisce lo stesso array; senza comparatore confronta stringhe. | Sì. |

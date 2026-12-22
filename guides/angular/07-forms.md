@@ -45,6 +45,8 @@ export class Login {
 
 Il modello Reactive è la sorgente dei valori; il template collega il controllo e presenta lo stato. In un'app reale l'invio chiama un service e gestisce anche errori del server, anziché limitarsi a stampare i dati.
 
+Il **form model** rappresenta i valori richiesti dalla UI, mentre i controlli mantengono stato e validazione; il **domain model** rappresenta regole e dati del dominio, e un Data Transfer Object (DTO) descrive il contratto di scambio. Possono avere forme diverse, per esempio un campo di conferma usato solo nel form: validare e mappare i valori ammessi prima di inviarli, senza salvare automaticamente l'intero modello del form.
+
 ## FormControl FormGroup e FormArray
 
 | Tipo | Cosa rappresenta | Uso e limite |

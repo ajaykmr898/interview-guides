@@ -50,6 +50,17 @@ Il prompt definisce il comportamento richiesto; il contesto fornisce la prova di
 - Un **embedding** rappresenta un testo come vettore numerico per stimarne la somiglianza semantica. Un **vector database** indicizza questi vettori e cerca vicini simili; somiglianza non implica verità né autorizzazione all'accesso.
 - Il **retrieval** trova candidati, eventualmente combinando ricerca semantica e lessicale; il **ranking** o reranking ordina i risultati per rilevanza. I chunk scelti entrano nel prompt con riferimenti alle fonti.
 
+La **pipeline di ingestion** estrae testo e metadati, pulisce le fonti, crea chunk, calcola embedding e indicizza vettori, identificativi e riferimenti ai documenti. Quando una fonte cambia, aggiornare o rimuovere i chunk obsoleti: la ricerca non rende correnti dati indicizzati in passato.
+
+| Tecnica | Uso e limite principale |
+| --- | --- |
+| **Vector search** | Cerca vettori vicini con una metrica coerente con embedding e indice, per esempio similarità coseno, prodotto scalare o distanza euclidea L2; vicinanza non prova correttezza. |
+| **Ricerca ibrida** | Combina ricerca lessicale e vettoriale: termini esatti, nomi e codici restano recuperabili insieme ai passaggi semanticamente affini; richiede una strategia per fondere i risultati. |
+| **Filtro per metadati** | Restringe i candidati per attributi come tenant, lingua o data. I permessi vanno applicati prima che i passaggi raggiungano il modello, non affidati al solo prompt. |
+| **Reranking** | Riordina un insieme limitato di candidati valutando query e contenuto insieme; può migliorare la pertinenza, con latenza e costo aggiuntivi. |
+
+**FAISS** (Facebook AI Similarity Search) è una libreria di indici per cercare similarità tra vettori densi; non offre da sola tutte le funzioni applicative di un vector database, come gestione dei documenti, filtri di dominio e autorizzazioni. **RAG + MCP** (Model Context Protocol) può unire passaggi indicizzati a dati correnti o azioni di sistemi esterni: distinguere fonte, data e permessi di ciascun risultato. Per il ruolo dei tool MCP vedi [server, tool e resource](14-mcp-external-agents.md#server-tool-resource-e-prompt).
+
 | Approccio | Cambia | Utile per | Limite principale |
 | --- | --- | --- | --- |
 | **RAG** | Il contesto fornito alla richiesta, tramite fonti recuperate. | Conoscenza documentale aggiornabile e risposte tracciabili. | Non corregge fonti mancanti, obsolete o recuperate male; aggiunge latenza. |
@@ -58,6 +69,8 @@ Il prompt definisce il comportamento richiesto; il contesto fornisce la prova di
 Nel RAG applicare i permessi **prima** di mostrare i risultati al modello e verificare che la risposta sia supportata dai passaggi citati: un embedding può trovare testo simile ma non garantisce **grounding**.
 
 ## Tool use e function calling
+
+L'**API del modello LLM** è l'interfaccia con cui l'applicazione invia input a un provider e riceve output. È distinta dall'API applicativa che espone dati o operazioni del prodotto: un server MCP può rendere queste operazioni disponibili a un client AI, ma non sostituisce la chiamata al modello.
 
 Gli **structured outputs** vincolano la forma della risposta a uno schema supportato dal client, utile quando un programma deve leggere campi e tipi prevedibili. Un documento JSON (JavaScript Object Notation) ben formato o conforme allo schema può comunque contenere fatti falsi o valori non validi per il dominio: gestire rifiuti, output incompleti ed errori, poi validare le regole applicative prima di usarlo.
 

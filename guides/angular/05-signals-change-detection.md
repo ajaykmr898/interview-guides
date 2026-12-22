@@ -105,6 +105,8 @@ Nel server-side rendering (SSR) e nella hydration, i binding da signal devono pr
 
 `toObservable(signal)` restituisce un `Observable<T>` tramite un effect: la prima emissione può essere sincrona, le successive sono asincrone e più `set` prima della stabilizzazione possono produrre solo l'ultimo valore. Di norma entrambe le conversioni richiedono un injection context o un `Injector` esplicito; `toSignal(observable, { manualCleanup: true })` può farne a meno, ma la subscription resta attiva fino alla completion della sorgente. Per la semantica di [Observable e Subscription](../../topics/rxjs/10-rxjs.md#observable-e-subscription) e per l'integrazione con [HttpClient e cleanup](06-rxjs-http-routing.md#integrazione-con-rxjs) vedi i capitoli dedicati.
 
+Un `BehaviorSubject` richiede un valore iniziale, lo emette sincronicamente ai nuovi subscriber e si aggiorna con `.next()`; come Observable può terminare con `complete` o `error`. Un signal espone invece il valore corrente con `state()` e si aggiorna con `.set()`/`.update()`, senza subscription esplicita per leggerlo né notifiche terminali. Usare `BehaviorSubject` quando serve uno stream RxJS condiviso; per stato locale sincrono del template spesso basta un signal. Per la semantica dei [Subject](../../topics/rxjs/10-rxjs.md#multicasting-e-subject) vedi il capitolo canonico.
+
 | Scelta | Adatta a | Trade-off |
 | --- | --- | --- |
 | Signal / `computed` | Stato locale corrente e derivazioni sincrone nel template. | Non rappresenta da solo stream con completion, errori e cancellazione. |

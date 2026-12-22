@@ -63,6 +63,8 @@ Un interceptor che gestisce `401` può avviare **un solo refresh** per richieste
 
 `provideRouter(routes)` registra il Router; ogni `Route` associa un `path` a un componente, a figli, a un redirect o a un caricamento lazy. `<router-outlet />` è il punto in cui compare la vista attiva. `RouterLink` crea link navigabili nel template; `RouterLinkActive` applica una classe quando il link è attivo e può impostare `ariaCurrentWhenActive="page"` per l'accessibilità. Nei componenti standalone importare le direttive usate dal template.
 
+Nelle applicazioni basate su **NgModule**, `RouterModule.forRoot(routes)` registra le route e il servizio Router nel modulo root; `RouterModule.forChild(routes)` aggiunge route di feature senza creare un altro Router. Sono API supportate per i moduli esistenti; nei bootstrap standalone la configurazione parte da `provideRouter(routes)`.
+
 ```ts
 import { Routes } from '@angular/router';
 

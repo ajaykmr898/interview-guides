@@ -17,6 +17,8 @@ Nel **TDD** si sceglie un comportamento piccolo e si ripete il ciclo **Red–Gre
 
 **Test-first** aiuta a chiarire l'interfaccia e dà feedback immediato sulle regole. **Test-after** verifica comportamento già implementato ed è utile nel codice legacy o dopo un bug; rischia però di assecondare l'implementazione invece del requisito. Nessuno dei due garantisce assenza di difetti: la qualità dipende da casi, confini, asserzioni e test di integrazione. Su una modifica rischiosa di codice esistente si può prima fissare il comportamento osservato con test di caratterizzazione, poi cambiare il codice.
 
+**Arrange–Act–Assert (AAA)** organizza un singolo test in preparazione di dati e dipendenze, esecuzione dell'azione e verifica del risultato osservabile. Aiuta a rendere chiaro quale comportamento fallisce; non impone TDD né un livello di test e non sostituisce i criteri di accettazione.
+
 ### BDD, Given–When–Then e ATDD
 
 Il **BDD** usa collaborazione fra business, sviluppo e test per scoprire esempi concreti del comportamento atteso, formularli in linguaggio condiviso e verificarli. **Given–When–Then** separa contesto, azione e risultato: «dato un Todo incompleto, quando lo completo, allora risulta completato e viene emesso un solo evento». La sintassi può diventare una specifica eseguibile, ma scrivere quelle tre parole senza discutere esempi e ambiguità non è BDD. Vedi la [guida Cucumber](https://cucumber.io/docs/bdd/).

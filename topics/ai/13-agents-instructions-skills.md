@@ -7,6 +7,7 @@ Un **agent AI** (Artificial Intelligence, intelligenza artificiale) è un sistem
 - [Agenti e ciclo di lavoro](#agenti-e-ciclo-di-lavoro)
 - [Istruzioni persistenti](#istruzioni-persistenti)
 - [Skill riutilizzabili](#skill-riutilizzabili)
+- [Ottenere e gestire skill e agenti Copilot](#ottenere-e-gestire-skill-e-agenti-copilot)
 - [Context engineering](#context-engineering)
 - [Delegazione e supervisione](#delegazione-e-supervisione)
 - [Verifica e sicurezza](#verifica-e-sicurezza)
@@ -67,6 +68,25 @@ description: Esamina un diff per trovare regressioni. Usa questa skill per revis
 ```
 
 `name` deve corrispondere alla directory; `description` deve dire cosa fa la skill e quando usarla. In Copilot una skill può comparire come slash command o essere selezionata dal modello in base alla descrizione; discovery non garantisce selezione o esecuzione corretta. I campi opzionali e il supporto alle invocazioni variano per client. Una skill **locale al progetto** sta nel repository, una skill **user/personale** nella home del rispettivo harness; «globale» indica di solito uno scope del client, non una cartella comune a tutti gli agenti o a tutte le macchine.
+
+## Ottenere e gestire skill e agenti Copilot
+
+Per Copilot, cercare prima nella [documentazione GitHub](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills), in repository dell'autore o in cataloghi come [Awesome Copilot](https://github.com/github/awesome-copilot). `SKILL.md` segue una specifica condivisibile, ma script, tool e permessi non sono automaticamente portabili fra client. Una skill esterna può includere codice eseguibile: controllare autore, licenza, tag o commit, file, script, dipendenze, accessi di rete e richieste di autorizzazione prima di installarla.
+
+Con una versione di GitHub CLI che supporta `gh skill` (funzione in preview), un percorso verificabile è:
+
+```bash
+gh skill --help
+gh skill search TOPIC
+gh skill preview OWNER/REPOSITORY SKILL
+gh skill install OWNER/REPOSITORY SKILL --scope project
+```
+
+`gh skill preview` mostra istruzioni e albero dei file prima dell'installazione; leggere anche gli script richiamati. In alternativa copiare **l'intera directory** della skill, incluse `references/`, `assets/` e `scripts/` se presenti, in una posizione supportata dal client, per esempio `.github/skills/<nome>/` nel progetto Copilot. La [guida GitHub a `gh skill`](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills) documenta anche versioni fissate e aggiornamenti; controllare `gh skill --help` nella versione installata.
+
+Per verificare in **Copilot CLI**, usare `/skills list`, `/skills get NOME` e, dopo una copia manuale durante la sessione, `/skills reload`; `copilot skill list` elenca le skill da terminale. Eseguire poi un task innocuo con la skill nominata esplicitamente e controllare file letti, tool usati e risultato. Se non serve più, disabilitarla con `copilot skill disable NOME`; confrontare ogni aggiornamento con la versione revisionata prima di riabilitarla. I comandi e il refresh nell'IDE possono differire dalla CLI.
+
+Un **custom agent** scaricato è un profilo, non una skill: leggere il file `.agent.md`, controllare frontmatter, `tools`, modello, eventuali server MCP, istruzioni e riferimenti esterni, poi adattarlo al repository. In VS Code con Copilot si può collocare un profilo di workspace in `.github/agents/` e selezionarlo dal menu degli agenti; verificare che compaia e provarlo con un compito delimitato prima di concedere tool con effetti esterni. Non copiare profili di altri host senza adattarne formato e permessi: vedi la [guida GitHub ai custom agent](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-custom-agents?tool=vscode).
 
 ## Context engineering
 
